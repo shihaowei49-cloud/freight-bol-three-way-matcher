@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare a freight invoice, rate confirmation, and bill of lading and calculate driver settlement.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Freight BOL Three-Way Matcher</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Freight billing desk</p>
+      <h1>Freight BOL Three-Way Matcher</h1>
+      <p>Compare a freight invoice with its bill of lading and rate confirmation. Trace charge variances and calculate the driver's settlement.</p>
+    </header>
+    <div class="workspace">
+      <form id="calculator" class="editor">
+        <h2>Load records</h2>
+        <label for="preset">Sample load</label>
+        <select id="preset">
+          <option value="perMile">Per-mile fuel with detention tolerance</option>
+          <option value="percent">Percentage fuel surcharge</option>
+          <option value="evidence">Missing lumper evidence</option>
+          <option value="offsets">Offsetting variances and short payment</option>
+        </select>
+        <label for="input">Invoice, BOL, and rate confirmation JSON</label>
+        <p class="hint" id="input-hint">Edit whole-cent amounts and basis points. The settlement preview uses expected charges and your specified deductions.</p>
+        <textarea id="input" aria-describedby="input-hint" spellcheck="false" autocapitalize="off" rows="18" required></textarea>
+        <button type="submit">Run freight audit</button>
+        <p id="error" class="error" role="alert" hidden></p>
+      </form>
+      <section class="report" aria-labelledby="report-heading">
+        <h2 id="report-heading">Audit ledger</h2>
+        <p id="status" role="status"></p>
+        <div id="result"></div>
+      </section>
+    </div>
+    <details class="notes">
+      <summary>Calculation rules</summary>
+      <p>Accessorials need confirmed amounts and evidence references. Tolerances are inclusive and apply to supported accessorial amounts. Charge variance equals the invoiced amount minus the expected amount.</p>
+      <p>Payment variance comes from the amount actually paid. The settlement preview applies the specified share to each earnings category before subtracting itemized deductions.</p>
+    </details>
+    <footer>
+      <a href="https://github.com/shihaowei49-cloud/freight-bol-three-way-matcher">MIT source and API reference</a>
+      <a href="https://freightaudit.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_5">Freight invoice audit</a>
+      <a href="https://driversettle.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_5">Driver settlement calculator</a>
+    </footer>
+  </main>
+</body>
+</html>
