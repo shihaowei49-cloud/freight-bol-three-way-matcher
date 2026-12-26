@@ -2,7 +2,7 @@
 
 A zero-dependency ESM library that compares normalized freight invoices, bills of lading (BOLs), and rate confirmations. It reports linehaul, fuel and accessorial differences, reconciles payment when available, and calculates an owner-operator settlement with itemized deductions.
 
-[Interactive audit ledger](https://shihaowei49-cloud.github.io/freight-bol-three-way-matcher/) · [Freight invoice audit](https://freightaudit.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_5) · [Driver settlement calculator](https://driversettle.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_5)
+[Interactive audit ledger](https://shihaowei49-cloud.github.io/freight-bol-three-way-matcher/) · [Freight invoice audit](https://freightaudit.cairndock.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_5) · [Driver settlement calculator](https://driversettle.cairndock.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_5)
 
 ## Quick start
 
