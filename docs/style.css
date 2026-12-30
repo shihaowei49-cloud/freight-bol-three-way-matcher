@@ -43,6 +43,7 @@ h1 {
   letter-spacing: -.027em;
 }
 .hero p { max-width: 64ch; margin: .5rem 0 0; }
+.hero-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: .85rem; font-size: .92rem; font-weight: 600; }
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);

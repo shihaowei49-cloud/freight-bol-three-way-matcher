@@ -2,7 +2,7 @@
 
 A zero-dependency ESM library that compares normalized freight invoices, bills of lading (BOLs), and rate confirmations. It reports linehaul, fuel and accessorial differences, reconciles payment when available, and calculates an owner-operator settlement with itemized deductions.
 
-[Interactive audit ledger](https://shihaowei49-cloud.github.io/freight-bol-three-way-matcher/) · [Freight invoice audit](https://freightaudit.cairndock.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_5) · [Driver settlement calculator](https://driversettle.cairndock.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_5)
+[Interactive audit ledger](https://shihaowei49-cloud.github.io/freight-bol-three-way-matcher/) · [FreightAudit Workbench](https://freightaudit.cairndock.com/) · [How to Dispute a Freight Invoice](https://freightaudit.cairndock.com/how-to-dispute-a-freight-invoice) · [Freight Fuel Surcharge Calculator](https://freightaudit.cairndock.com/tools/freight-fuel-surcharge-calculator)
 
 ## Quick start
 
@@ -63,6 +63,14 @@ Monetary inputs are nonnegative safe integers in cents. Rates in basis points ar
 ### `calculateDriverSettlement(options)`
 
 Pass `linehaulCents` and optionally `fuelSurchargeCents`, `accessorialCents`, and `deductions` as `{ label, amountCents }` rows. `driverShareBps` applies to linehaul. `fuelShareBps` and `accessorialShareBps` apply to their respective categories. Each share defaults to 10,000 and rounds half up to whole cents per category. The result includes `earningsCents`, `grossPayCents`, itemized `deductions`, `totalDeductionsCents`, and `netPayCents`. A negative net preserves the remaining balance after deductions. Use the actual settlement agreement and approved charges.
+
+## Freight invoice dispute workflow & fuel surcharge verification
+
+When three-way matching flags an unauthorized accessorial, a missing BOL detention/lumper receipt, or a rate-confirmation fuel discrepancy:
+
+- **Carrier Overcharge Dispute Packets**: Follow the step-by-step evidence checklist and dispute packet workflow in [How to Dispute a Freight Invoice](https://freightaudit.cairndock.com/how-to-dispute-a-freight-invoice) to reconcile billed vs. contracted charges before releasing payment.
+- **Per-Mile & Percentage Fuel Surcharge Verification**: Audit DOE diesel bracket tables, cents-per-mile schedules, and basis-point linehaul surcharges in the [Freight Fuel Surcharge Calculator](https://freightaudit.cairndock.com/tools/freight-fuel-surcharge-calculator).
+- **Full Audit Workbench**: Run multi-load three-way invoice, BOL, and rate-confirmation audits in [FreightAudit](https://freightaudit.cairndock.com/).
 
 ## Demo and license
 
